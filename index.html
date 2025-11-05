@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistics Formula Sheet (Exp 1-3)</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- KaTeX for beautiful math rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" xintegrity="sha384-KiWOvVjnN8qwKMvhIqsNOHQGOqgevywV5nFRLGgMzuFUElmBqM1bNtxWgHkMsw2F" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js" xintegrity="sha384-hIoBPJpTadx52G1PzzS+rVqM9I+vQvUqC+4cknmrDkE8xLww8JkP/KLRs+CPzTwf" crossorigin="anonymous"></script>
+    
+    <!-- KaTeX auto-render extension -->
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js" xintegrity="sha384-43gviWU0YVjaDtb/Gf1ES3vMMrDZeTCiCoS/stV7CUPunN4GvQJideupL2CIaK/0" crossorigin="anonymous"></script>
+    
+    <style>
+        body {
+            background-color: #f3f4f6; /* Light gray background */
+        }
+        .formula-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            overflow-x: auto;
+        }
+        .katex-display {
+            margin: 0.5em 0; /* Adjust spacing for display formulas */
+        }
+        th {
+            background-color: #f9fafb;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <div class="container mx-auto max-w-4xl p-4 md:p-8">
+        
+        <h1 class="text-3xl font-bold text-center text-gray-800 mb-10">
+            Statistics Formula Sheet (Experiments 1-3)
+        </h1>
+
+        <!-- =================================================== -->
+        <!-- Experiment # 01: Frequency Distribution -->
+        <!-- =================================================== -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-semibold text-blue-700 border-b-2 border-blue-200 pb-2 mb-6">
+                Experiment # 01: Frequency Distribution
+            </h2>
+
+            <!-- Range -->
+            <div class="formula-card">
+                <h3 class="font-bold text-lg text-gray-700">Range</h3>
+                <p>Measures the total spread of your data.</p>
+                $$ \text{Range} = \text{Highest value} - \text{Lowest value} $$
+            </div>
+
+            <!-- Sturge's Rule -->
+            <div class="formula-card">
+                <h3 class="font-bold text-lg text-gray-700">Sturge's Rule (Number of Classes)</h3>
+                <p>A rule of thumb to determine the optimal number of classes (k).</p>
+                $$ k = 1 + 3.322 \log_{10}N $$
+                <table class="w-full text-left mt-4 border border-gray-200 rounded">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="p-3 border-b">Variable</th>
+                            <th class="p-3 border-b">What it means</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b">
+                            <td class="p-3 font-mono">k</td>
+                            <td class="p-3">The recommended number of classes.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-mono">N</td>
+                            <td class="p-3">The total number of observations in your dataset.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Class Interval -->
+            <div class="formula-card">
+                <h3 class="font-bold text-lg text-gray-700">Class Interval (Width)</h3>
+                <p>Determines how "wide" each class (or group) should be.</p>
+                $$ \text{Class interval} = \frac{\text{Range}}{\text{Number of classes (k)}} $$
+            </div>
+        </section>
+
+        <!-- =================================================== -->
+        <!-- Experiment # 02: Measures of Central Tendency -->
+        <!-- =================================================== -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-semibold text-blue-700 border-b-2 border-blue-200 pb-2 mb-6">
+                Experiment # 02: Measures of Central Tendency
+            </h2>
+
+            <!-- Arithmetic Mean (AM) -->
+            <div class="formula-card">
+                <h3 class="font-bold text-lg text-gray-700">Arithmetic Mean (AM) (for Grouped Data)</h3>
+                <p>The "average" value, calculated for grouped data.</p>
+                $$ \text{AM} = \overline{x} = \frac{\sum f_i x_i}{\sum f_i} $$
+                <table class="w-full text-left mt-4 border border-gray-200 rounded">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="p-3 border-b">Variable</th>
+                            <th class="p-3 border-b">What it means</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b">
+                            <td class="p-3 font-mono">$\sum f_i x_i$</td>
+                            <td class="p-3">The sum of (frequency $\times$ mid-value) for all classes.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-mono">$\sum f_i$</td>
+                            <td class="p-3">The sum of all frequencies (which equals N, the total number of observations).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Median (Me) -->
+            <div class="formula-card">
+                <h3 class="font-bold text-lg text-gray-700">Median (Me) (for Grouped Data)</h3>
+                <p>The exact 50% midpoint of the data.</p>
+                $$ \text{Me} = L_{m} + \frac{\frac{N}{2} - F_{m}^{\prime}}{f_{m}} \times h $$
+                <table class="w-full text-left mt-4 border border-gray-200 rounded">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="p-3 border-b">Variable</th>
+                            <th class="p-3 border-b">What it means</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b"><td class="p-3 font-mono">$L_{m}$</td><td class="p-3"><b>L</b>ower limit of the median class (the class containing the $\frac{N}{2}^{th}$ observation).</td></tr>
+                        <tr class="border-b"><td class="p-3 font-mono">$N$</td><td class="p-3"><b>N</b>umber of total observations (total frequency).</td></tr>
+                        <tr class="border-b"><td class="p-3 font-mono">$F_{m}^{\prime}$</td><td class="p-3">Cumulative <b>F</b>requency of the class <b>preceding</b> (before) the median class.</td></tr>
+                        <tr class="border-b"><td class="p-3 font-mono">$f_{m}$</td><td class="p-3"><b>F</b>requency of the <b>median</b> class itself.</td></tr>
+                        <tr><td class="p-3 font-mono">$h$</td><td class="p-3"><b>H</b>eight (width) of the class interval.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Mode (Mo) -->
+            <div class="formula-card">
+                <h3 class="font-bold text-lg text-gray-700">Mode (Mo) (for Grouped Data)</h3>
+                <p>The most frequent value in the data.</p>
+                $$ \text{Mo} = L + \frac{f_o - f_1}{2f_o - f_1 - f_2} \times h $$
+                <table class="w-full text-left mt-4 border border-gray-200 rounded">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="p-3 border-b">Variable</th>
+                            <th class="p-3 border-b">What it means</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b"><td class="p-3 font-mono">$L$</td><td class="p-3"><b>L</b>ower limit of the modal class (the class with the highest frequency).</td></tr>
+                        <tr class="border-b"><td class="p-3 font-mono">$f_o$</td><td class="p-3"><b>F</b>requency of the m<b>o</b>dal class itself.</td></tr>
+                        <tr class="border-b"><td class="p-3 font-mono">$f_1$</td><td class="p-3"><b>F</b>requency of the <b>pre-modal</b> class (the class immediately <b>before</b>).</td></tr>
+                        <tr class="border-b"><td class="p-3 font-mono">$f_2$</td><td class="p-3"><b>F</b>requency of the <b>post-modal</b> class (the class immediately <b>after</b>).</td></tr>
+                        <tr><td class="p-3 font-mono">$h$</td><td class="p-3"><b>H</b>eight (width) of the class interval.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- =================================================== -->
+        <!-- Experiment # 03: Measures of Dispersion & Skewness -->
+        <!-- =================================================== -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-semibold text-blue-700 border-b-2 border-blue-200 pb-2 mb-6">
+                Experiment # 03: Measures of Dispersion & Skewness
+            </h2>
+
+            <!-- Quartile (Qi) -->
+            <div class="formula-card">
+                <h3 class="font-bold text-lg text-gray-700">Quartile ($Q_i$) (for Grouped Data)</h3>
+                <p>The general formula to find the 25% ($Q_1$) or 75% ($Q_3$) point.</p>
+                $$ Q_{i} = L_{i} + \frac{\frac{iN}{4} - F^{\prime}i}{f_i} \times h $$
+                <table class="w-full text-left mt-4 border border-gray-200 rounded">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="p-3 border-b">Variable</th>
+                            <th class="p-3 border-b">What it means</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b"><td class="p-3 font-mono">$i$</td><td class="p-3">The quartile you want to find (<b>1</b> for $Q_1$, <b>3</b> for $Q_3$).</td></tr>
+                        <tr class="border-b"><td class="p-3 font-mono">$L_i$</td><td class="p-3"><b>L</b>ower limit of the i-th quartile class.</td></tr>
+                        <tr class="border-b"><td class="p-3 font-mono">$N$</td><td class="p-3"><b>N</b>umber of total observations.</td></tr>
+                        <tr class="border-b"><td class_ ="p-3 font-mono">$F^{\prime}i$</td><td class="p-3">Cumulative <b>F</b>requency of the class <b>preceding</b> (before) the i-th quartile class.</td></tr>
+                        <tr class="border-b"><td class="p-3 font-mono">$f_i$</td><td class="p-3"><b>F</b>requency of the <b>i-th quartile</b> class itself.</td></tr>
+                        <tr><td class="p-3 font-mono">$h$</td><td class="p-3"><b>H</b>eight (width) of the class interval.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Inter-quartile Range -->
+            <div class="formula-card">
+                <h3 class="font-bold text-lg text-gray-700">Inter-quartile Range</h3>
+                <p>Measures the spread of the middle 50% of the data.</p>
+                $$ \text{Inter-quartile range} = Q_3 - Q_1 $$
+            </div>
+
+            <!-- Quartile Deviation -->
+            <div class="formula-card">
+                <h3 class="font-bold text-lg text-gray-700">Quartile Deviation</h3>
+                <p>Half of the inter-quartile range.</p>
+                $$ \text{Quartile deviation} = \frac{Q_3 - Q_1}{2} $$
+            </div>
+
+            <!-- Mean Deviation (from Mean) -->
+            <div class="formula-card">
+                <h3 class="font-bold text-lg text-gray-700">Mean Deviation (from Mean)</h3>
+                <p>The average absolute distance of each point from the mean.</p>
+                $$ \text{MD}(\overline{x}) = \frac{\sum f_i |x_i - \overline{x}|}{N} $$
+                <table class="w-full text-left mt-4 border border-gray-200 rounded">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="p-3 border-b">Variable</th>
+                            <th class="p-3 border-b">What it means</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b"><td class="p-3 font-mono">$\sum f_i |x_i - \overline{x}|$</td><td class="p-3">The sum of (frequency $\times$ absolute distance from the mean).</td></tr>
+                        <tr><td class="p-3 font-mono">$N$</td><td class="p-3">Total number of observations.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Standard Deviation -->
+            <div class="formula-card">
+                <h3 class="font-bold text-lg text-gray-700">Standard Deviation ($\sigma$)</h3>
+                <p>The most common measure of how spread out the data is from the mean.</p>
+                $$ \sigma = \sqrt{\frac{1}{N} \sum f_i x_i^2 - \left(\frac{\sum f_i x_i}{N}\right)^2} $$
+                <table class="w-full text-left mt-4 border border-gray-200 rounded">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="p-3 border-b">Variable</th>
+                            <th class="p-3 border-b">What it means</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b"><td class="p-3 font-mono">$N$</td><td class="p-3">Total number of observations.</td></tr>
+                        <tr class="border-b"><td class="p-3 font-mono">$\sum f_i x_i^2$</td><td class="p-3">The sum of (frequency $\times$ mid-value squared).</td></tr>
+                        <tr class="border-b"><td class="p-3 font-mono">$\left(\frac{\sum f_i x_i}{N}\right)^2$</td><td class="p-3">The Arithmetic Mean ($\overline{x}$) squared.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Coefficient of Variation (CV) -->
+            <div class="formula-card">
+                <h3 class="font-bold text-lg text-gray-700">Coefficient of Variation (CV)</h3>
+                <p>A relative measure of spread; shows standard deviation as a % of the mean.</p>
+                $$ \text{CV} = \frac{\sigma}{\overline{x}} \times 100 $$
+                <table class="w-full text-left mt-4 border border-gray-200 rounded">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="p-3 border-b">Variable</th>
+                            <th class="p-3 border-b">What it means</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b"><td class="p-3 font-mono">$\sigma$</td><td class="p-3">Standard Deviation.</td></tr>
+                        <tr><td class="p-3 font-mono">$\overline{x}$</td><td class="p-3">Arithmetic Mean.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Skewness (Sk) -->
+            <div class="formula-card">
+                <h3 class="font-bold text-lg text-gray-700">Skewness ($S_k$)</h3>
+                <p>Measures the asymmetry (lopsidedness) of the data distribution.</p>
+                $$ S_k = \frac{\overline{x} - \text{Mo}}{\sigma} \quad \text{or (alternate)} \quad S_k = \frac{3(\overline{x} - \text{Median})}{\sigma} $$
+                <table class="w-full text-left mt-4 border border-gray-200 rounded">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="p-3 border-b">Variable</th>
+                            <th class="p-3 border-b">What it means</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b"><td class="p-3 font-mono">$\overline{x}$</td><td class="p-3">Arithmetic Mean.</td></tr>
+                        <tr class="border-b"><td class="p-3 font-mono">$\text{Mo}$</td><td class="p-3">Mode.</td></tr>
+                        <tr class="border-b"><td class="p-3 font-mono">$\text{Median}$</td><td class="p-3">Median.</td></tr>
+                        <tr><td class="p-3 font-mono">$\sigma$</td><td class="p-3">Standard Deviation.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+    </div>
+
+    <!-- This script runs KaTeX auto-render -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            renderMathInElement(document.body, {
+                // options...
+                delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "$", right: "$", display: false}
+                ]
+            });
+        });
+    </script>
+    
+</body>
+</html>
